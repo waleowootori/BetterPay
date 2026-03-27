@@ -38,7 +38,7 @@ export default function Dashboard() {
     } catch (err) {
       console.error("API error:", err);
 
-      // FALLBACK DATA (NEVER EMPTY UI)
+      // FALLBACK DATA (FOR A NEVER EMPTY UI)
       const fallbackResults = [
         {
           name: "Paystack",
@@ -103,17 +103,16 @@ export default function Dashboard() {
             </h1>
 
             <p className="text-gray-500 max-w-2xl mx-auto text-lg leading-relaxed">
-              Optimize your cross-border payments by comparing fees, FX rates,
-              and settlement times across multiple providers — all in one place.
+              Find the fastest and most cost-effective way to send money
+              globally. Compare FX rates, fees, and settlement times across
+              multiple providers in seconds.
             </p>
           </div>
 
           <SimulationForm onSimulate={handleSimulate} loading={loading} />
 
           {loading && (
-            <p className=" mb-6 text-blue-600 mt-3 font-medium">
-              Processing...
-            </p>
+            <p className=" mb-6 text-blue-600 mt-3 font-medium">Searching...</p>
           )}
 
           {results.length > 0 && (

@@ -55,6 +55,9 @@ export default function ComparisonTable({ results, bestRoute, onExecute }) {
           </div>
         ))}
       </div>
+      {/* <p className="text-green-600 font-semibold mb-4">
+        You save ₦{Math.round(worstFee - bestFee)} using {bestRoute}
+      </p> */}
 
       <button
         onClick={() => onExecute(bestRoute)}

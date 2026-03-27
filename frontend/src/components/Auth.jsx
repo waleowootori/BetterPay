@@ -8,7 +8,7 @@ export default function Auth({ onLogin }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    //  SAFE MOCK LOGIN (no backend dependency)
+    //  SAFE MOCK LOGIN (no backend dependency yet)
     if (email && password) {
       onLogin(email);
     }
