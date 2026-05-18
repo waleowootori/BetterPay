@@ -1,6 +1,7 @@
 BetterPay - Cross-Border Payment Optimization App
 
-Project Overview BetterPay is a web application designed to optimize
+Project Overview 
+BetterPay is a web application designed to optimize
 cross-border payments for speed, cost-effectiveness, FX margins, and transaction
 fees. Our target users include: Remote workers Freelancers Digital agencies
 Businesses making frequent cross-border payments BetterPay allows users to
