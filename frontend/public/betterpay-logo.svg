@@ -1,0 +1,8 @@
+<svg width="280" height="72" viewBox="0 0 280 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="72" height="72" rx="22" fill="#07140F"/>
+  <path d="M20.25 43.31C20.25 31.19 30.07 21.38 42.19 21.38H51.75L45.56 30.6H42.19C35.17 30.6 29.48 36.29 29.48 43.31V50.63H20.25V43.31Z" fill="#34D399"/>
+  <path d="M19.13 21.38H39.83C46.41 21.38 51.75 26.72 51.75 33.3C51.75 39.88 46.41 45.23 39.83 45.23H28.8V36.23H39.83C41.44 36.23 42.75 34.91 42.75 33.3C42.75 31.69 41.44 30.38 39.83 30.38H19.13V21.38Z" fill="white"/>
+  <path d="M45.99 43.43L54 43.43L47.42 52.88H31.28L37.6 43.43H45.99Z" fill="#60A5FA"/>
+  <text x="92" y="34" fill="#0F172A" font-family="Inter, Arial, sans-serif" font-size="25" font-weight="900" letter-spacing="-0.5">BetterPay</text>
+  <text x="93" y="55" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Cross-border payment optimizer</text>
+</svg>

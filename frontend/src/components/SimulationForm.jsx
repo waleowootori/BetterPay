@@ -1,27 +1,27 @@
 import { useState } from "react";
 
+const currencies = [
+  "NGN",
+  "USD",
+  "EUR",
+  "GBP",
+  "CAD",
+  "AUD",
+  "JPY",
+  "CHF",
+  "CNY",
+  "ZAR",
+  "KES",
+  "GHS",
+  "AED",
+  "SAR",
+  "INR",
+];
+
 export default function SimulationForm({ onSimulate, loading }) {
   const [amount, setAmount] = useState("");
   const [fromCurrency, setFromCurrency] = useState("NGN");
   const [toCurrency, setToCurrency] = useState("USD");
-
-  const currencies = [
-    "NGN",
-    "USD",
-    "EUR",
-    "GBP",
-    "CAD",
-    "AUD",
-    "JPY",
-    "CHF",
-    "CNY",
-    "ZAR",
-    "KES",
-    "GHS",
-    "AED",
-    "SAR",
-    "INR",
-  ];
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -33,44 +33,60 @@ export default function SimulationForm({ onSimulate, loading }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-amber-50 p-6 rounded-xl shadow-md flex flex-col md:flex-row gap-4 justify-center items-center mb-6">
-      {/* Amount Input */}
-      <input
-        type="number"
-        placeholder="Enter amount"
-        value={amount}
-        onChange={(e) => setAmount(e.target.value)}
-        className="border p-3 rounded-lg w-40 focus:ring-2 focus:ring-indigo-500 outline-none"
-      />
+      className="rounded-[1.75rem] border border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/5 sm:p-5"
+    >
+      <div className="grid gap-4 lg:grid-cols-[1.2fr_0.85fr_0.85fr_auto] lg:items-end">
+        <label className="block">
+          <span className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
+            Amount
+          </span>
+          <input
+            type="number"
+            min="1"
+            placeholder="250000"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            className="mt-2 h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-lg font-black text-slate-950 outline-none transition placeholder:text-slate-300 focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+          />
+        </label>
 
-      <select
-        value={fromCurrency}
-        onChange={(e) => setFromCurrency(e.target.value)}
-        className="border p-3 rounded-lg w-32 focus:ring-2 focus:ring-indigo-500 outline-none">
-        {currencies.map((cur) => (
-          <option key={cur} value={cur}>
-            {cur}
-          </option>
-        ))}
-      </select>
+        <CurrencySelect
+          label="From"
+          value={fromCurrency}
+          onChange={setFromCurrency}
+        />
 
-      <select
-        value={toCurrency}
-        onChange={(e) => setToCurrency(e.target.value)}
-        className="border p-3 rounded-lg w-32 focus:ring-2 focus:ring-indigo-500 outline-none">
-        {currencies.map((cur) => (
-          <option key={cur} value={cur}>
-            {cur}
-          </option>
-        ))}
-      </select>
+        <CurrencySelect label="To" value={toCurrency} onChange={setToCurrency} />
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="bg-blue-400 text-white px-6 py-3 rounded-lg hover:bg-blue-600 transition">
-        {loading ? "Optimizing..." : "Find Best Route"}
-      </button>
+        <button
+          type="submit"
+          disabled={loading}
+          className="h-14 rounded-2xl bg-emerald-600 px-6 text-sm font-black text-white shadow-lg shadow-emerald-700/20 transition hover:-translate-y-0.5 hover:bg-emerald-700 focus:outline-none focus:ring-4 focus:ring-emerald-200 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+        >
+          {loading ? "Optimizing..." : "Find best route"}
+        </button>
+      </div>
     </form>
+  );
+}
+
+function CurrencySelect({ label, value, onChange }) {
+  return (
+    <label className="block">
+      <span className="text-xs font-black uppercase tracking-[0.16em] text-slate-500">
+        {label}
+      </span>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="mt-2 h-14 w-full rounded-2xl border border-slate-200 bg-slate-50 px-4 text-base font-black text-slate-950 outline-none transition focus:border-emerald-400 focus:bg-white focus:ring-4 focus:ring-emerald-100"
+      >
+        {currencies.map((cur) => (
+          <option key={cur} value={cur}>
+            {cur}
+          </option>
+        ))}
+      </select>
+    </label>
   );
 }
